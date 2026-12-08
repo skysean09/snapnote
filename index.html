@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0f19" />
+  <meta name="description" content="조용하게 촬영하고 과목별로 정리하는 나만의 학습 카메라" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>snapnote. — 나만의 학습 카메라</title>
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div id="app">
+    <header class="app-header">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true"><span></span></div>
+        <div>
+          <div class="brand">snapnote<span>.</span></div>
+          <div class="brand-caption">STUDY CAMERA</div>
+        </div>
+      </div>
+      <button class="icon-btn" id="more-btn" aria-label="설정 및 백업" title="설정 및 백업">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="5" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="19" cy="12" r="1.5" fill="currentColor"/></svg>
+      </button>
+    </header>
+
+    <main class="main-content">
+      <section id="library-page" class="page active" aria-label="보관함">
+        <div id="folders-view">
+          <div class="hero">
+            <div class="eyebrow"><span class="status-dot"></span> PRIVATE · ON THIS DEVICE</div>
+            <h1>찍고, 모으고,<br/><em>과목별로.</em></h1>
+            <p>갤러리 대신 이곳에만 저장하는<br/>나만의 학습 자료 보관함.</p>
+            <div class="hero-line"></div>
+            <div class="hero-bottom"><span id="total-label">사진 0장</span><span id="storage-label">로컬 저장</span></div>
+          </div>
+
+          <div class="section-heading"><div><span class="tiny-label">YOUR SPACE</span><h2>내 과목</h2></div><button class="text-button" id="add-folder-btn"><span class="plus">＋</span> 과목 추가</button></div>
+          <div id="folder-grid" class="folder-grid"></div>
+          <div class="hint-panel"><svg viewBox="0 0 24 24" fill="none"><rect x="4.5" y="4.5" width="15" height="15" rx="4" stroke="currentColor" stroke-width="1.5"/><path d="M12 8v5m0 3h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><p>사진은 이 기기의 브라우저에만 저장돼. 다른 폰과 자동 동기화되지 않으니 중요한 사진은 <button class="link-inline" id="backup-hint-btn">백업</button>해 둬.</p></div>
+        </div>
+
+        <div id="folder-view" hidden>
+          <button class="back-button" id="back-folders"><svg viewBox="0 0 24 24" fill="none"><path d="m14.5 5-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> 모든 과목</button>
+          <div class="folder-head"><div><div class="eyebrow">SUBJECT COLLECTION</div><h1 id="folder-title">국어</h1><p id="folder-subtitle">0장의 사진</p></div><button class="outline-btn" id="rename-folder-btn">이름 변경</button></div>
+          <div class="photo-action"><span id="gallery-sort-note">최신순</span><button id="folder-shoot-btn" class="small-primary">＋ 사진 찍기</button></div>
+          <div id="photo-grid" class="photo-grid"></div>
+          <div class="empty-gallery" id="empty-gallery" hidden><div class="empty-glyph">▧</div><h3>아직 사진이 없어</h3><p>카메라로 공부 자료를 찍어 추가해 봐.</p><button class="small-primary" id="empty-shoot-btn">사진 찍기</button></div>
+        </div>
+      </section>
+
+      <section id="camera-page" class="page" aria-label="카메라">
+        <div class="camera-header"><div><span class="tiny-label">CAPTURE MODE</span><h1>카메라</h1><p>촬영한 사진은 선택한 과목에 바로 저장돼.</p></div></div>
+        <label class="folder-select-label" for="camera-folder">저장할 과목</label>
+        <div class="select-wrap"><select id="camera-folder" aria-label="사진을 저장할 과목"></select><button id="camera-new-folder" title="새 과목 만들기" aria-label="새 과목 만들기">＋</button></div>
+        <div class="camera-shell">
+          <div class="camera-feed">
+            <video id="camera-video" playsinline autoplay muted></video>
+            <div class="focus-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <div id="camera-placeholder" class="camera-placeholder"><svg viewBox="0 0 48 48" fill="none"><path d="M15 12 18 8h12l3 4h6a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4h6Z" stroke="currentColor" stroke-width="2"/><circle cx="24" cy="25" r="8" stroke="currentColor" stroke-width="2"/></svg><span id="camera-placeholder-text">카메라를 준비하는 중...</span><button id="retry-camera" class="outline-btn" hidden>다시 시도</button></div>
+          </div>
+          <div class="camera-toolbar"><div class="camera-side">SILENT<br/><strong>CAPTURE</strong></div><button id="shoot-btn" class="shutter-btn" aria-label="사진 촬영" disabled><span></span></button><button id="flip-camera" class="camera-switch" aria-label="전후면 카메라 전환" title="전후면 전환"><svg viewBox="0 0 24 24" fill="none"><path d="m7 8 3-3 3 3M10 5v10M17 16l-3 3-3-3m3 3V9" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+        </div>
+        <div class="camera-tip"><span>●</span> 웹앱 자체에서는 셔터음을 재생하지 않아. 단, 기기·브라우저 정책에 따라 소리가 날 수 있어.</div>
+      </section>
+
+      <section id="settings-page" class="page" aria-label="설정">
+        <div class="settings-heading"><span class="tiny-label">PREFERENCES</span><h1>설정</h1><p>내 자료와 저장 공간을 관리해.</p></div>
+        <div class="settings-card"><div class="setting-row"><div class="setting-icon">↗</div><div class="setting-text"><strong>전체 백업</strong><span>과목별 사진을 ZIP 파일로 내보내기</span></div><button class="outline-btn" id="export-btn">백업</button></div><div class="divider"></div><div class="setting-row"><div class="setting-icon">↙</div><div class="setting-text"><strong>백업 복원</strong><span>이 앱에서 만든 ZIP 파일 가져오기</span></div><button class="outline-btn" id="import-btn">복원</button><input id="import-file" type="file" accept=".zip,application/zip" hidden /></div></div>
+        <div class="settings-card"><div class="setting-row"><div class="setting-icon">▤</div><div class="setting-text"><strong>기기 저장 공간</strong><span id="storage-detail">사용량 확인 중...</span></div></div></div>
+        <p class="privacy-note">로그인·서버·클라우드 업로드 없이 작동해. 브라우저 데이터를 삭제하거나 저장 공간이 정리되면 사진을 잃을 수 있어. 백업 파일은 갤러리가 아닌 일반 파일로 저장돼.</p>
+        <div class="settings-card danger-zone"><div class="setting-row"><div class="setting-icon">−</div><div class="setting-text"><strong>과목 관리</strong><span>과목을 삭제하면 그 안의 사진도 삭제돼.</span></div><button class="outline-btn" id="manage-folders-btn">관리</button></div></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="메인 메뉴"><button class="nav-item active" data-tab="library" aria-current="page"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7a3 3 0 0 1 3-3h3l2 2h5a3 3 0 0 1 3 3v10H4V7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 10h16" stroke="currentColor" stroke-width="1.8"/></svg><span>보관함</span></button><button class="nav-item capture-nav" data-tab="camera"><svg viewBox="0 0 24 24" fill="none"><path d="M9 5 7 8H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-2l-2-3H9Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="14" r="3.25" stroke="currentColor" stroke-width="1.7"/></svg><span>촬영</span></button><button class="nav-item" data-tab="settings"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3.25" stroke="currentColor" stroke-width="1.75"/><path d="M10 3.5h4l.7 2.1 1.7.9 2.1-.5 2 3.5-1.4 1.7v1.8l1.4 1.7-2 3.5-2.1-.5-1.7.9-.7 2.1h-4l-.7-2.1-1.7-.9-2.1.5-2-3.5 1.4-1.7v-1.8L3.5 9.5l2-3.5 2.1.5 1.7-.9L10 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span>설정</span></button></nav>
+  </div>
+  <div id="modal-overlay" class="modal-overlay" hidden><div id="modal-body" class="dialog" role="dialog" aria-modal="true"></div></div>
+  <div id="viewer" class="viewer" hidden><div class="viewer-top"><button id="viewer-close" class="glass-btn" aria-label="닫기">×</button><span id="viewer-info"></span><button id="viewer-delete" class="glass-btn" aria-label="사진 삭제">삭제</button></div><div id="viewer-image-wrap" class="viewer-image-wrap"><img id="viewer-img" alt="촬영된 공부 자료" /></div><div class="viewer-bottom"><button id="viewer-prev" class="glass-btn" aria-label="이전 사진">‹</button><span id="viewer-counter">1 / 1</span><button id="viewer-next" class="glass-btn" aria-label="다음 사진">›</button></div></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
